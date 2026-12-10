@@ -1,58 +1,149 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bookly2
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Bookly2 is a web-based appointment booking and service management application developed as part of an internship at Coconsult.
 
-## About Laravel
+The platform connects customers with service providers through an appointment management system, an interactive map and verified customer reviews.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Technologies
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.3
+- Laravel 13
+- MySQL
+- Laravel Fortify
+- Blade
+- Bootstrap 5
+- JavaScript
+- Leaflet and OpenStreetMap
+- PHPUnit
+- Git and GitHub
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## User roles
 
-## Learning Laravel
+### Administrator
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Manage user accounts.
+- Manage providers, services and categories.
+- Manage weekly availability.
+- Manage appointments.
+- Access the administration dashboard.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Provider
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Manage personal services.
+- Configure weekly working hours.
+- Manage profile pictures and location.
+- Confirm, cancel and complete appointments.
+- View customer reviews.
+- Access the provider dashboard.
 
-## Agentic Development
+### Customer
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Register and log in.
+- Browse and filter services.
+- Discover providers through an interactive map.
+- Search for nearby providers.
+- Book and cancel appointments.
+- Rate and review completed appointments.
+- Access the customer dashboard.
 
-```bash
-composer require laravel/boost --dev
+## Main features
 
-php artisan boost:install
-```
+- Role-based authentication and authorization.
+- Service categorization and advanced search.
+- Interactive provider map with distance filtering.
+- Provider profiles and profile pictures.
+- Weekly availability management.
+- Automatic time-slot calculation.
+- Appointment overlap prevention.
+- Appointment lifecycle management.
+- Verified customer ratings and reviews.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Appointment statuses
 
-## Contributing
+| Status | Description |
+|---|---|
+| PENDING | Waiting for confirmation |
+| CONFIRMED | Accepted by the provider or administrator |
+| CANCELLED | Cancelled appointment |
+| COMPLETED | Finished appointment |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation
 
-## Code of Conduct
+### Requirements
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.3 or later
+- Composer
+- MySQL
+- Git
+- Node.js and npm if frontend asset compilation is required
 
-## Security Vulnerabilities
+### Setup
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Clone the repository: `git clone https://github.com/Oussema-Wali/bookly2.git`
+2. Enter the project directory: `cd bookly2`
+3. Install PHP dependencies: `composer install`
+4. Copy `.env.example` to `.env`.
+5. Generate the application key: `php artisan key:generate`
+6. Create a MySQL database named `bookly2`.
+7. Configure the database connection in `.env`.
+8. Run database migrations: `php artisan migrate`
+9. Populate service categories: `php artisan db:seed --class=CategorySeeder`
+10. Create the storage link: `php artisan storage:link`
+11. If required, install and compile frontend assets using `npm install` and `npm run build`.
+12. Start the application: `php artisan serve`
 
-## License
+The application is available at http://127.0.0.1:8000.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+An administrator account must be configured separately before using the administration features.
+
+## Security
+
+- Role-based middleware.
+- Server-side input validation.
+- CSRF protection.
+- Password hashing.
+- Resource ownership verification.
+- Database transactions and row locking.
+- Restricted appointment status transitions.
+- Review eligibility verification.
+
+## Automated testing
+
+The project includes three feature test suites.
+
+| Test suite | Passed tests |
+|---|---:|
+| RoleAccessTest | 11 |
+| BookingTest | 10 |
+| AdvancedSecurityTest | 15 |
+| **Total** | **36** |
+
+All 36 tests passed with 75 assertions during local testing. A manual concurrent booking smoke test also passed.
+
+Automated tests must use a separate MySQL database named `bookly2_test`, configured through `.env.testing`.
+
+Run the test suites using:
+
+- `php artisan test --filter=RoleAccessTest`
+- `php artisan test --filter=BookingTest`
+- `php artisan test --filter=AdvancedSecurityTest`
+
+## Database backup
+
+Database backups and uploaded provider pictures are stored separately from the Git repository to protect user information.
+
+## Known limitations
+
+- Concurrent booking protection has not been verified through synchronized automated tests.
+- Map features require an internet connection.
+- Backup restoration and full responsive compatibility require final verification.
+
+## Author
+
+Oussema Wali
+
+Computer Science Engineering Student
+
+Internship project — Coconsult
+
+2026
